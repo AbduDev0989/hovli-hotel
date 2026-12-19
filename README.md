@@ -1,5 +1,7 @@
 # Hovli — Courtyard hotel in Bukhara
 
+**🔗 Live demo:** [https://abdudev0989.github.io/hovli-hotel/](https://abdudev0989.github.io/hovli-hotel/)
+
 Website for a boutique hotel in a restored 19th-century merchant's house.
 
 ## Features
