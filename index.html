@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hovli — Courtyard hotel in old Bukhara</title>
+  <meta name="description" content="Twelve rooms around a 19th-century courtyard, a five-minute walk from Lyabi-Hauz.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Manrope:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Reusable girih star pattern -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <pattern id="girih" width="56" height="56" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="currentColor" stroke-width="1.2">
+          <rect x="14" y="14" width="28" height="28"/>
+          <rect x="14" y="14" width="28" height="28" transform="rotate(45 28 28)"/>
+          <circle cx="28" cy="28" r="5"/>
+          <path d="M0 0l14 14M56 0 42 14M0 56l14-14M56 56 42 42"/>
+        </g>
+      </pattern>
+    </defs>
+  </svg>
+
+  <header class="nav">
+    <a href="#" class="logo">Hovli</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#rooms">Rooms</a>
+      <a href="#stay">The stay</a>
+      <a href="#location">Location</a>
+    </nav>
+    <a href="#book" class="btn btn-ghost">Book a room</a>
+  </header>
+
+  <main>
+    <!-- HERO: the arch, where the sun sets as you scroll -->
+    <section class="hero">
+      <div class="hero-copy">
+        <h1 class="hero-title">
+          <span class="word">Twelve</span>
+          <span class="word">rooms</span>
+          <span class="word">around</span>
+          <span class="word">one</span>
+          <span class="word">courtyard.</span>
+        </h1>
+        <p class="hero-sub">A merchant's house from 1891 in old Bukhara, restored tile by tile. Five minutes on foot from Lyabi-Hauz.</p>
+      </div>
+
+      <div class="arch-wrap" aria-hidden="true">
+        <div class="arch">
+          <img class="arch-photo" src="https://images.unsplash.com/photo-1774812309306-6cbb0679afa7?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="" width="600" height="900">
+          <div class="sky"></div>
+        </div>
+        <div class="arch-frame"></div>
+      </div>
+    </section>
+
+    <!-- Booking bar -->
+    <section class="booking" id="book" aria-label="Check availability">
+      <form class="booking-bar" id="bookingForm">
+        <div class="b-field">
+          <label for="checkin">Check-in</label>
+          <input type="date" id="checkin" required>
+        </div>
+        <div class="b-field">
+          <label for="checkout">Check-out</label>
+          <input type="date" id="checkout" required>
+        </div>
+        <div class="b-field">
+          <label for="guests">Guests</label>
+          <select id="guests">
+            <option value="1">1 guest</option>
+            <option value="2" selected>2 guests</option>
+            <option value="3">3 guests</option>
+            <option value="4">4 guests</option>
+          </select>
+        </div>
+        <button class="btn btn-saffron" type="submit">Check availability</button>
+      </form>
+      <p class="booking-msg" id="bookingMsg" aria-live="polite"></p>
+    </section>
+
+    <!-- Rooms with View Transitions -->
+    <section class="rooms" id="rooms">
+      <div class="rooms-head">
+        <h2>Choose your room</h2>
+        <div class="room-tabs" role="tablist" aria-label="Room types"></div>
+      </div>
+
+      <article class="room" id="roomPanel" role="tabpanel">
+        <div class="room-art">
+          <div class="room-arch">
+            <img id="roomImg" src="" alt="" width="600" height="780">
+          </div>
+        </div>
+        <div class="room-info">
+          <p class="room-floor" id="roomFloor"></p>
+          <h3 class="room-name" id="roomName"></h3>
+          <p class="room-desc" id="roomDesc"></p>
+          <ul class="room-facts" id="roomFacts"></ul>
+          <div class="room-price">
+            <p><span class="price" id="roomPrice"></span> <span class="per">per night, breakfast included</span></p>
+            <p class="total" id="roomTotal"></p>
+          </div>
+          <button class="btn btn-lapis" id="reserveBtn">Reserve this room</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- The stay -->
+    <section class="stay" id="stay">
+      <h2>What's included in every stay</h2>
+      <dl class="stay-list">
+        <div class="stay-item"><dt>Breakfast in the courtyard</dt><dd>Non bread from the tandoor next door, apricot jam, kaymak and green tea, served under the mulberry tree until 11.</dd></div>
+        <div class="stay-item"><dt>The hammam</dt><dd>A small 16th-century bathhouse beneath the east wing. Book an hour for two, free once per stay.</dd></div>
+        <div class="stay-item"><dt>Rooftop at sunset</dt><dd>A view of Kalyan minaret from the terrace. Wine and plov are served there on Fridays.</dd></div>
+        <div class="stay-item"><dt>Station pickup</dt><dd>We meet the Afrosiyob train from Tashkent or Samarkand. Tell us your carriage number.</dd></div>
+      </dl>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery" aria-label="Photos of Hovli and old Bukhara">
+      <figure class="g-item g-tall"><img src="https://images.unsplash.com/photo-1678839041551-9865501be3ec?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Breakfast table in the courtyard" loading="lazy"><figcaption>Breakfast under the mulberry tree</figcaption></figure>
+      <figure class="g-item"><img src="https://images.unsplash.com/photo-1774810307189-5c43a4f46cc5?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Turquoise dome and tilework seen from the rooftop" loading="lazy"><figcaption>The view from the roof</figcaption></figure>
+      <figure class="g-item"><img src="https://images.unsplash.com/photo-1758766182810-773ef5bdada8?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Gate of the Ark fortress under a blue sky" loading="lazy"><figcaption>The Ark, 18 minutes on foot</figcaption></figure>
+      <figure class="g-item g-wide"><img src="https://images.unsplash.com/photo-1670514535515-e7af911bdadb?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Brick street in old Bukhara" loading="lazy"><figcaption>Our street, Khoja Nurobobod</figcaption></figure>
+    </section>
+
+    <!-- Location -->
+    <section class="location" id="location">
+      <div class="loc-copy">
+        <h2>Everything worth seeing is a short walk away</h2>
+        <p>Hovli sits on Khoja Nurobobod street, inside the old city walls. Cars can reach the gate; the rest is on foot.</p>
+      </div>
+      <ol class="walks">
+        <li><span class="walk-place">Lyabi-Hauz pond</span><span class="walk-bar" style="--m:5"></span><span class="walk-min">5 min</span></li>
+        <li><span class="walk-place">Magoki-Attori mosque</span><span class="walk-bar" style="--m:7"></span><span class="walk-min">7 min</span></li>
+        <li><span class="walk-place">Kalyan minaret</span><span class="walk-bar" style="--m:12"></span><span class="walk-min">12 min</span></li>
+        <li><span class="walk-place">The Ark fortress</span><span class="walk-bar" style="--m:18"></span><span class="walk-min">18 min</span></li>
+        <li><span class="walk-place">Bukhara railway station</span><span class="walk-bar" style="--m:30"></span><span class="walk-min">20 min by car</span></li>
+      </ol>
+    </section>
+
+    <section class="quote-block">
+      <blockquote>
+        <p>We came for two nights and stayed five. The tea in the courtyard at seven in the morning is the reason.</p>
+        <footer>Guest from Lyon, October 2026</footer>
+      </blockquote>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="f-logo">Hovli</p>
+    <p>Khoja Nurobobod 14, Bukhara · +998 65 220 00 00</p>
+    <p class="f-copy">© 2026 Hovli. Portfolio project.</p>
+  </footer>
+
+  <!-- Reservation dialog -->
+  <dialog class="modal" id="modal">
+    <form method="dialog" class="modal-inner" id="modalForm">
+      <button class="modal-close" value="cancel" aria-label="Close">×</button>
+      <h2 id="mTitle">Reserve</h2>
+      <p class="m-dates" id="mDates"></p>
+      <div class="m-field">
+        <label for="mName">Full name</label>
+        <input id="mName" required autocomplete="name">
+      </div>
+      <div class="m-field">
+        <label for="mPhone">Phone or WhatsApp</label>
+        <input id="mPhone" type="tel" required autocomplete="tel" placeholder="+998 90 123 45 67">
+      </div>
+      <div class="m-sum">
+        <span id="mCalc"></span>
+        <strong id="mTotal"></strong>
+      </div>
+      <button class="btn btn-saffron btn-block" value="confirm" id="mConfirm">Confirm reservation</button>
+      <p class="m-note">No payment now. You pay at the hotel.</p>
+    </form>
+    <div class="modal-done" id="modalDone" hidden>
+      <svg viewBox="0 0 52 52" class="check"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg>
+      <h2>Reservation confirmed</h2>
+      <p id="doneText"></p>
+      <button class="btn btn-lapis" id="doneClose">Done</button>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
